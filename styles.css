@@ -1,0 +1,496 @@
+
+@import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap');
+
+/* =========================================
+   1. TIPOGRAFÍA
+========================================= */
+
+body {
+    font-family: 'Inter', sans-serif;
+    
+}
+
+button,
+select,
+input {
+    font-family: inherit;
+}
+
+/* =========================================
+   2. DISTRIBUCIÓN PRINCIPAL
+========================================= */
+.capa-flechas {
+    position: absolute;
+    top: 0;
+    left: 0;
+    pointer-events: none;
+    overflow: visible;
+    z-index: 4;
+}
+
+
+.contenedor-pensum {
+    display: flex;
+    flex-direction: column;
+    gap: 10px; /* DISTANCIA hasta el siguiente contenedor*/
+    width: 100%;
+    color:#000000 /* color de las letras de planificación academica*/
+    
+}
+#tablero .contador-creditos {
+    width: 100%;
+    text-align: center;
+    box-sizing: border-box;
+    margin-top: 10px;
+    margin-bottom:10px ;
+}
+
+.panel-cursadas {
+    width: 100%;
+    min-width: 0;
+    box-sizing: border-box;
+    padding: 10px;
+    border-radius: 10px;
+    order: 2;
+    background: #f5f2f2;
+
+}
+
+
+
+/* =========================================
+   4. TABLERO HORIZONTAL
+========================================= */
+
+#tablero {
+    display: flex;
+    flex-direction: row;
+    flex-wrap: nowrap;
+    align-items: flex-start;
+    gap: 0px;
+
+    position: relative;
+    isolation: isolate;
+
+    overflow-x: auto;
+    overflow-y: hidden;
+
+    padding: 0px 0px;
+}
+
+/* Flechas de prerrequisitos */
+
+
+
+/* =========================================
+   5. COLUMNAS DE SEMESTRES
+========================================= */
+
+#tablero .columna-semestre {
+    flex: 0 0 150px;
+    width: 150px;
+    min-width: 150px;
+    max-width: 150px;
+    padding: 5px;
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+}
+
+/* =========================================
+   6. RECUADRO DE CADA SEMESTRE
+========================================= */
+
+#tablero .semestre {
+    position: relative;
+
+    width: 100%;
+    min-width: 0;
+    height: 680px;
+    min-height: 680px;
+    max-height: none;
+
+    padding: 5px 5px 5px;
+
+    
+    border-radius: 10px;
+    background: #ffffff;
+
+    box-sizing: border-box;
+    overflow-y: visible;
+}
+
+.titulo-semestre { /*periodo*/
+    font-size: 20px;
+    font-weight: 700;
+    color: #000000;
+    text-align: center;
+    
+    margin-bottom: 10px;
+    
+}
+
+/* =========================================
+   SECCIÓN DE ASIGNATURAS ESPECIALES
+========================================= */
+
+#tablero .seccion-especiales {
+    min-height: 135px;
+    
+    border-radius: 8px;
+    background: #ffffff;
+    box-sizing: border-box;
+}
+
+
+#tablero .materias-especiales {
+    display: flex;
+    flex-direction: column;
+    gap: 5px;
+    min-height: 70px;
+    box-sizing: border-box;
+}
+
+/* =========================================
+   7. CONTENEDOR DE ASIGNATURAS
+========================================= */
+
+#tablero .materias {
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+
+    min-height: 100px;
+    padding: 0px ;
+    box-sizing: border-box;
+    
+}
+
+
+#tablero .materias-idiomas {
+    min-height: 100px;
+    box-sizing: border-box;
+    
+}
+
+/* =========================================
+   8. TARJETAS DE ASIGNATURAS
+========================================= */
+
+
+#tablero .materia {
+    position: relative;
+    z-index: 3;
+
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+    
+
+    width: 100%;
+    min-width: 0;
+
+    height: 65px;
+    min-height: 65px;
+    max-height: 65px;
+
+    padding: 10px;
+
+    border: none;
+    border-radius: 9px;
+
+    box-sizing: border-box;
+    overflow: hidden;
+    overflow-wrap: anywhere;
+
+    text-align: left;
+    cursor: grab;
+}
+
+
+/* Nombre y casilla */
+
+#tablero .materia-encabezado {/* Nombre de la materia y casilla */
+    display: flex;
+    align-items: flex-start;
+    gap: 4px;
+    
+    min-width: 0;
+}
+
+#tablero .materia-encabezado input {
+    flex-shrink: 0;
+    margin: 2px 0 0;
+}
+
+#tablero .materia-nombre {
+    flex: 1;
+    min-width: 0;
+
+    font-size: 12px;
+    font-weight: 600;
+    line-height: 1.35;
+
+    white-space: normal;
+    overflow-wrap: break-word;
+    text-align: justify;
+    user-select: none;
+}
+
+/* Código y créditos */
+
+#tablero .materia-detalles {
+    display: flex;
+    justify-content: space-between;
+    flex-wrap: nowrap;
+    gap: 6px;
+    flex-shrink: 0;
+    font-size: 12px;
+    color: inherit;
+    user-select: none;
+}
+
+/* =========================================
+   9. COLORES POR TIPO DE ASIGNATURA
+========================================= */
+
+/* Núcleo Uninorte */
+#tablero .materia[data-tipo="nucleo_uninorte"] {
+    background-color: #6DCFF6;
+    color: #17212B;
+}
+
+/* Ciencias Básicas */
+#tablero .materia[data-tipo="ciencias_basicas"] {
+    background-color: #B8F5CF;
+    color: #17212B;
+}
+
+/* Núcleo Básico Ingenierías */
+#tablero .materia[data-tipo="nucleo_basico_ingenierias"] {
+    background-color: #D66BF0;
+    color: #17212B;
+}
+
+/* Núcleo Básico Disciplinar */
+#tablero .materia[data-tipo="nucleo_basico_disciplinar"] {
+    background-color: #9F1C08;
+    color: #FFFFFF;
+}
+
+/* Formación Profesional */
+#tablero .materia[data-tipo="formacion_profesional"] {
+    background-color: #B8B8B8;
+    color: #17212B;
+}
+
+/* Formación Libre */
+#tablero .materia[data-tipo="formacion_libre"] {
+    background-color: #00874A;
+    color: #FFFFFF;
+}
+
+/* Exámenes Comprehensivos */
+#tablero .materia[data-tipo="examen_comprehensivo"] {
+    background-color: #F4B860;
+    color: #17212B;
+}
+
+/* Seminarios de Carrera */
+#tablero .materia[data-tipo="seminario_carrera"] {
+    background-color: #C5B4E3;
+    color: #17212B;
+}
+
+/* Idiomas */
+#tablero .materia[data-tipo="idiomas"] {
+    background-color: #F5E6A8;
+    color: #17212B;
+}
+
+/* =========================================
+   10. SECCIÓN DE IDIOMAS
+========================================= */
+
+#tablero .seccion-idiomas {
+    height: 81px;
+    min-height: 81px;
+    max-height: 81px;
+    padding: 5px;
+    border-radius: 8px;
+    background: #ffffff;
+
+    box-sizing: border-box;
+    overflow-y: hidden;
+}
+
+
+
+/* =========================================
+   11. BOTÓN ELIMINAR SEMESTRE
+========================================= */
+
+.boton-eliminar-semestre {
+    position: absolute;
+    top: 8px;
+    right: 8px;
+
+    width: 26px;
+    height: 26px;
+
+    border: 1px solid #cbd5e1;
+    border-radius: 6px;
+    background: #ffffff;
+    color: #475569;
+
+    font-size: 18px;
+    line-height: 1;
+    cursor: pointer;
+}
+
+.boton-eliminar-semestre:hover {
+    background: #fee2e2;
+    border-color: #dc2626;
+    color: #dc2626;
+}
+
+/* =========================================
+   12. BOTÓN INSERTAR SEMESTRE
+========================================= */
+
+.boton-insertar-semestre {
+    flex: 0 0 28px;
+    width: 28px;
+    height: 28px;
+
+    align-self: center;
+
+    border: 1px solid #94a3b8;
+    border-radius: 50%;
+    background: #ffffff;
+    color: #334155;
+
+    font-size: 20px;
+    line-height: 1;
+    cursor: pointer;
+}
+
+.boton-insertar-semestre:hover {
+    background: #e2e8f0;
+    border-color: #64748b;
+}
+
+/* =========================================
+   13. AVISOS DE PRERREQUISITOS
+========================================= */
+
+.aviso-prerrequisitos {
+    margin-top: 10px;
+    padding: 12px;
+
+    background-color: #fff1f2;
+    border-left: 3px solid #e11d48;
+    border-radius: 6px;
+
+    color: #9f1239;
+    font-size: 12px;
+    line-height: 1.5;
+}
+
+.aviso-prerrequisitos strong {
+    display: block;
+    margin-bottom: 6px;
+}
+
+.aviso-prerrequisitos p {
+    margin: 0 0 6px 0;
+    white-space: pre-line;
+}
+
+.aviso-prerrequisitos ul {
+    margin: 0;
+    padding-left: 18px;
+}
+
+/* =========================================
+   14. DISEÑO RESPONSIVO
+========================================= */
+
+@media (max-width: 800px) {
+    .contenedor-pensum {
+        grid-template-columns: 1fr;
+    }
+}
+
+@media (max-width: 600px) {
+    .resumen-creditos {
+        grid-template-columns: 1fr;
+    }
+}
+
+/* Checkbox para aprobar todo el semestre */
+.aprobar-semestre {
+    display: flex;
+    align-items: center;
+    gap: 5px;
+    margin-top: auto;
+    margin-bottom: 8px;
+    font-size: 11px;
+    font-weight: 600;
+    color: #334155;
+    cursor: pointer;
+}
+
+.aprobar-semestre input {
+    width: 14px;
+    height: 14px;
+    cursor: pointer;
+    margin-left: 8px;
+
+}
+
+.aprobar-semestre:has(input:disabled) {
+    opacity: 0.4;
+    cursor: default;
+}
+
+/* Distribución horizontal de materias cursadas */
+#materias-cursadas {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(190px, 1fr));
+    gap: 12px;
+    align-items: start;
+}
+
+/* Columna de cada semestre */
+.columna-cursadas {
+    min-width: 0;
+    padding: 12px;
+    border: 1px solid #cbd5e1;
+    border-radius: 8px;
+    background: #ffffff;
+}
+
+/* Título del semestre */
+.columna-cursadas h3 {
+    margin: 0 0 12px;
+    font-size: 13px;
+    font-weight: 700;
+    color: #334155;
+}
+
+/* Materias aprobadas */
+.columna-cursadas .materia {
+    display: flex;
+    align-items: flex-start;
+    gap: 6px;
+    padding: 5px 0;
+    font-size: 11px;
+    line-height: 1.4;
+}
+
+/* Checkbox */
+.columna-cursadas .materia input {
+    flex-shrink: 0;
+    margin: 1px 0 0;
+}

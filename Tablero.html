@@ -1,0 +1,64 @@
+<!DOCTYPE html>
+
+<html lang="es">
+
+<head>
+    <meta charset="UTF-8">
+
+    <title>Tablero de Pensum</title>
+
+    <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+
+    <h1>Planeador de malla curricular</h1>
+
+    <!-- Programa y periodo ------------------------------------------------------------->
+    <div class="seleccion">
+
+        <label for="programa">Programa:</label>
+        <select id="programa">
+        </select>
+
+        <label for="periodo">Periodo:</label>
+        <select id="periodo">
+        <option>202630</option>    
+		<option>202710</option>
+    	<option>202730</option>
+		<option>202810</option>
+        <option>202830</option>
+        <option>202910</option>
+        <option>202330</option>
+        </select>
+
+    </div>
+
+    
+
+
+    <div class="contenedor-pensum">
+
+        <section class="panel-cursadas">
+            <h2>Materias cursadas</h2>
+
+            <div id="materias-cursadas"></div>
+        </section>
+
+        <section class="panel-planificacion">
+
+            <div id="tablero"></div>
+        </section>
+
+    </div>
+
+
+
+
+
+    
+
+<script src="materias.js"></script>
+<script src="control.js"></script>
+
+</body>
+</html>
