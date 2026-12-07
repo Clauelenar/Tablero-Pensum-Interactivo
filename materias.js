@@ -1210,7 +1210,7 @@ const programas = {
             semestre_sugerido: 8,
             prerrequisitos: [],
             correquisitos: [],
-            tipo: "nucleo_uninorte",
+            tipo: "nucleo_basico_ingenierias",
             complejidad: null,
             periodos_ofertados: ["10", "20", "30"]
         },
